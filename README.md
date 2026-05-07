@@ -1,4 +1,4 @@
-\# Protocol Bridge on FPGA (UART ↔ SPI ↔ I2C)
+# Protocol Bridge on FPGA (UART ↔ SPI ↔ I2C)
 
 
 
@@ -6,23 +6,23 @@ Multi-protocol communication bridge implemented on the Nexys A7-100T FPGA using 
 
 
 
-\---
+---
 
 
 
-\# System Architecture
+# System Architecture
 
 
 
-!\[Architecture](images/system\_architecture.png)
+![Architecture](images/system_architecture.png)
 
 
 
-\---
+---
 
 
 
-\# Overview
+# Overview
 
 
 
@@ -38,11 +38,11 @@ The project was implemented and verified on the Nexys A7-100T FPGA development b
 
 
 
-\---
+---
 
 
 
-\# Supported Modes
+# Supported Modes
 
 
 
@@ -60,61 +60,61 @@ The project was implemented and verified on the Nexys A7-100T FPGA development b
 
 
 
-\---
+---
 
 
 
-\# Features
+# Features
 
 
 
-\* UART Receiver and Transmitter (9600 baud, 8N1)
+* UART Receiver and Transmitter (9600 baud, 8N1)
 
-\* SPI Mode-0 Master and Slave
+* SPI Mode-0 Master and Slave
 
-\* I2C Open-Drain Transmission
+* I2C Open-Drain Transmission
 
-\* Runtime Protocol Switching
+* Runtime Protocol Switching
 
-\* Central FSM-Based Routing
+* Central FSM-Based Routing
 
-\* Vivado ILA Hardware Debugging
+* Vivado ILA Hardware Debugging
 
-\* VIO-Based Internal SPI Generator
+* VIO-Based Internal SPI Generator
 
-\* Real Hardware Verification on FPGA
+* Real Hardware Verification on FPGA
 
-\* PMOD-Based External Interfaces
-
-
-
-\---
+* PMOD-Based External Interfaces
 
 
 
-\# Hardware Used
+---
 
 
 
-\* Nexys A7-100T FPGA Board
-
-\* Xilinx Artix-7 XC7A100T
-
-\* Vivado 2021.2
-
-\* PuTTY Terminal
-
-\* Vivado Hardware Manager
-
-\* ILA and VIO IP Cores
+# Hardware Used
 
 
 
-\---
+* Nexys A7-100T FPGA Board
+
+* Xilinx Artix-7 XC7A100T
+
+* Vivado 2021.2
+
+* PuTTY Terminal
+
+* Vivado Hardware Manager
+
+* ILA and VIO IP Cores
 
 
 
-\# Directory Structure
+---
+
+
+
+# Directory Structure
 
 
 
@@ -132,7 +132,7 @@ Protocol-Bridge-FPGA/
 
 ├── docs/             -> Report and presentation PDFs
 
-├── ila\_captures/     -> Hardware verification screenshots
+├── ila_captures/     -> Hardware verification screenshots
 
 ├── images/           -> Architecture diagrams and waveforms
 
@@ -144,11 +144,11 @@ Protocol-Bridge-FPGA/
 
 
 
-\---
+---
 
 
 
-\# RTL Modules
+# RTL Modules
 
 
 
@@ -156,39 +156,39 @@ Protocol-Bridge-FPGA/
 
 | ----------------- | ---------------------- |
 
-| nexys\_a7\_top.v    | Top-level integration  |
+| nexys_a7_top.v    | Top-level integration  |
 
-| protocol\_bridge.v | Central routing FSM    |
+| protocol_bridge.v | Central routing FSM    |
 
-| uart\_rx.v         | UART Receiver          |
+| uart_rx.v         | UART Receiver          |
 
-| uart\_tx.v         | UART Transmitter       |
+| uart_tx.v         | UART Transmitter       |
 
-| baud\_gen.v        | UART baud generator    |
+| baud_gen.v        | UART baud generator    |
 
-| spi\_slave\_rx.v    | SPI Slave Receiver     |
+| spi_slave_rx.v    | SPI Slave Receiver     |
 
-| spi\_master\_tx.v   | SPI Master Transmitter |
+| spi_master_tx.v   | SPI Master Transmitter |
 
-| i2c\_tx.v          | I2C Transmitter        |
+| i2c_tx.v          | I2C Transmitter        |
 
 | debounce.v        | Push-button debouncer  |
 
 
 
-\---
+---
 
 
 
-\# UART Configuration
+# UART Configuration
 
 
 
-\* Baud Rate: 9600 baud
+* Baud Rate: 9600 baud
 
-\* Frame Format: 8N1
+* Frame Format: 8N1
 
-\* System Clock: 100 MHz
+* System Clock: 100 MHz
 
 
 
@@ -196,47 +196,47 @@ Clock Divider:
 
 
 
-\\frac{100\\text{ MHz}}{9600}=10416
+100 MHz / 9600 = 10416 clock cycles per UART bit
 
 
 
-\---
+---
 
 
 
-\# SPI Configuration
+# SPI Configuration
 
 
 
-\* SPI Mode: 0 (CPOL=0, CPHA=0)
+* SPI Mode: 0 (CPOL=0, CPHA=0)
 
-\* Clock Frequency: 1 MHz
+* Clock Frequency: 1 MHz
 
-\* MSB First Transmission
-
-
-
-\---
+* MSB First Transmission
 
 
 
-\# I2C Configuration
+---
 
 
 
-\* SCL Frequency: 200 kHz
-
-\* START + DATA + STOP frame generation
-
-\* Open-drain SDA using IOBUF
+# I2C Configuration
 
 
 
-\---
+* SCL Frequency: 200 kHz
+
+* START + DATA + STOP frame generation
+
+* Open-drain SDA using IOBUF
 
 
 
-\# Simulation Verification
+---
+
+
+
+# Simulation Verification
 
 
 
@@ -244,15 +244,15 @@ All four operating modes were verified using Vivado Simulator prior to hardware 
 
 
 
-!\[Simulation Waveform](sim/simulation\_waveform.png)
+![Simulation Waveform](sim/simulation_waveform.png)
 
 
 
-\---
+---
 
 
 
-\# Hardware Verification Using ILA
+# Hardware Verification Using ILA
 
 
 
@@ -260,153 +260,153 @@ The design was verified on real hardware using Vivado Integrated Logic Analyzer 
 
 
 
-\## Mode 00 — UART → SPI
+## Mode 00 — UART → SPI
 
 
 
-!\[Mode00](ila\_captures/mode00\_uart\_to\_spi.png)
+![Mode00](ila_captures/mode00_uart_to_spi.png)
 
 
 
-\---
+---
 
 
 
-\## Mode 01 — SPI → I2C
+## Mode 01 — SPI → I2C
 
 
 
-!\[Mode01](ila\_captures/mode01\_spi\_to\_i2c.png)
+![Mode01](ila_captures/mode01_spi_to_i2c.png)
 
 
 
-\---
+---
 
 
 
-\## Mode 10 — SPI → UART
+## Mode 10 — SPI → UART
 
 
 
-!\[Mode10](ila\_captures/mode10\_spi\_to\_uart.png)
+![Mode10](ila_captures/mode10_spi_to_uart.png)
 
 
 
-\---
+---
 
 
 
-\## Mode 11 — UART → I2C
+## Mode 11 — UART → I2C
 
 
 
-!\[Mode11](ila\_captures/mode11\_uart\_to\_i2c.png)
+![Mode11](ila_captures/mode11_uart_to_i2c.png)
 
 
 
-\---
+---
 
 
 
-\# Debug Infrastructure
+# Debug Infrastructure
 
 
 
-\## ILA (Integrated Logic Analyzer)
+## ILA (Integrated Logic Analyzer)
 
 
 
-\* 17 probes
+* 17 probes
 
-\* 1024 sample depth
+* 1024 sample depth
 
-\* Real-time internal signal capture
+* Real-time internal signal capture
 
-\* Trigger-based waveform debugging
+* Trigger-based waveform debugging
 
 
 
-\## VIO (Virtual Input/Output)
+## VIO (Virtual Input/Output)
 
 
 
-\* Internal SPI data injection
+* Internal SPI data injection
 
-\* Real-time hardware stimulus generation
+* Real-time hardware stimulus generation
 
-\* Eliminates need for external SPI generator
+* Eliminates need for external SPI generator
 
 
 
-\---
+---
 
 
 
-\# Key Design Concepts
+# Key Design Concepts
 
 
 
-\* FSM-based protocol routing
+* FSM-based protocol routing
 
-\* CDC synchronizers for asynchronous inputs
+* CDC synchronizers for asynchronous inputs
 
-\* UART serial communication
+* UART serial communication
 
-\* SPI synchronous transfer
+* SPI synchronous transfer
 
-\* I2C open-drain signaling
+* I2C open-drain signaling
 
-\* Runtime protocol reconfiguration
+* Runtime protocol reconfiguration
 
-\* FPGA hardware debugging using ILA/VIO
+* FPGA hardware debugging using ILA/VIO
 
 
 
-\---
+---
 
 
 
-\# Future Improvements
+# Future Improvements
 
 
 
-\* FIFO buffering
+* FIFO buffering
 
-\* AXI interface support
+* AXI interface support
 
-\* DMA integration
+* DMA integration
 
-\* Full-duplex SPI
+* Full-duplex SPI
 
-\* I2C slave addressing
+* I2C slave addressing
 
-\* Multi-byte packet support
+* Multi-byte packet support
 
 
 
-\---
+---
 
 
 
-\# Authors
+# Authors
 
 
 
-\* Jagath S Das
+* Jagath S Das
 
-\* Jyoti Verma
+* Jyoti Verma
 
-\* Shubham Singh
+* Shubham Singh
 
-\* Roshan Robbin
+* Roshan Robbin
 
 
 
-\---
+---
 
 
 
-\# License
+# License
 
 
 
